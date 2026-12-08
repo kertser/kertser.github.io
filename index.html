@@ -42,7 +42,7 @@
     }
 
     *{box-sizing:border-box; margin:0; padding:0}
-    html{scroll-behavior:smooth; font-size:16px}
+    html{scroll-behavior:smooth; scroll-padding-bottom:90px; font-size:16px}
     
     body{
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -299,6 +299,17 @@
     .btn-primary:hover{
       background:linear-gradient(135deg, rgba(96,165,250,.35), rgba(167,139,250,.28));
       box-shadow:var(--glow-blue), var(--shadow-lg);
+    }
+
+    .btn:focus-visible, .ai-launcher:focus-visible{
+      outline:3px solid var(--accent-cyan);
+      outline-offset:3px;
+    }
+
+    .hero-ai-description{
+      margin:-16px 0 28px;
+      color:var(--text-secondary);
+      font-size:14px;
     }
 
     .live-demos-list {
@@ -910,8 +921,55 @@
       line-height:1.6;
     }
 
+    .ai-consultation{
+      grid-column:1 / -1;
+    }
+
+    .ai-consultation p{
+      color:var(--text-secondary);
+      font-size:15px;
+    }
+
+    .ai-consultation ul{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      list-style:none;
+      margin:16px 0 20px;
+    }
+
+    .ai-consultation .ai-note{
+      margin-top:12px;
+      font-size:13px;
+    }
+
+    .ai-launcher{
+      position:fixed;
+      right:max(20px, env(safe-area-inset-right));
+      bottom:max(20px, env(safe-area-inset-bottom));
+      z-index:90;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      padding:12px 18px;
+      border:1px solid var(--border-accent);
+      border-radius:14px;
+      background:#172640;
+      color:var(--text-primary);
+      box-shadow:var(--shadow-lg), var(--glow-blue);
+      font-size:14px;
+      font-weight:700;
+      transition:transform .2s ease, border-color .2s ease;
+    }
+
+    .ai-launcher:hover{
+      transform:translateY(-2px);
+      border-color:var(--accent-cyan);
+    }
+
     footer{
-      padding:40px 0;
+      padding:40px 0 100px;
       text-align:center;
       color:var(--text-muted);
       font-size:14px;
@@ -988,6 +1046,24 @@
       .stats-grid{
         grid-template-columns:1fr;
       }
+
+      .ai-launcher{
+        right:max(12px, env(safe-area-inset-right));
+        bottom:max(12px, env(safe-area-inset-bottom));
+        width:48px;
+        height:48px;
+        padding:0;
+        font-size:20px;
+      }
+
+      .ai-launcher-label{
+        position:absolute;
+        width:1px;
+        height:1px;
+        overflow:hidden;
+        clip-path:inset(50%);
+        white-space:nowrap;
+      }
     }
 
     @media (prefers-reduced-motion: reduce){
@@ -1051,7 +1127,12 @@
               <a class="btn" href="#contact">
                 ✉️ Get in Touch
               </a>
+              <a class="btn" href="https://chatgpt.com/b/alpha-numerical" target="_blank" rel="noopener noreferrer" aria-label="Discuss your project with AI (opens in ChatGPT in a new tab)">
+                <span aria-hidden="true">💬</span> Discuss Your Project with AI
+              </a>
             </div>
+
+            <p class="hero-ai-description">Explore your project requirements, suitable numerical methods, and potential engineering solutions with our AI technical consultant.</p>
 
             <div class="tags">
               <span class="tag">Python • MATLAB • C/C++</span>
@@ -1715,10 +1796,32 @@
               </p>
             </div>
           </div>
+
+          <div class="contact-card ai-consultation">
+            <h3>AI Technical Consultant</h3>
+            <p>Have an engineering or data science project in mind? Discuss your requirements with the Alpha-Numerical AI technical consultant. Explore suitable simulation approaches, clarify technical constraints, identify potential deliverables, and prepare for a productive engineering consultation.</p>
+            <ul aria-label="Relevant domains">
+              <li class="tag">Computational Fluid Dynamics (CFD)</li>
+              <li class="tag">Structural and mechanical simulations (FEA)</li>
+              <li class="tag">Thermal and heat transfer analysis</li>
+              <li class="tag">Optical simulations</li>
+              <li class="tag">Multiphysics modeling</li>
+              <li class="tag">Data Science and Machine Learning</li>
+              <li class="tag">Scientific software and algorithm development</li>
+              <li class="tag">Engineering optimization</li>
+            </ul>
+            <a class="btn btn-primary" href="https://chatgpt.com/b/alpha-numerical" target="_blank" rel="noopener noreferrer" aria-label="Start AI consultation (opens in ChatGPT in a new tab)">Start AI Consultation</a>
+            <p class="ai-note">Powered by ChatGPT. Opens in a new tab.</p>
+            <p class="ai-note">AI-generated guidance is preliminary and does not replace professional engineering assessment. Please avoid sharing confidential or proprietary information before an appropriate NDA is in place.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
+
+  <a class="ai-launcher" href="https://chatgpt.com/b/alpha-numerical" target="_blank" rel="noopener noreferrer" aria-label="Ask AI Consultant (opens in ChatGPT in a new tab)" title="Ask AI Consultant — opens in ChatGPT in a new tab">
+    <span aria-hidden="true">💬</span><span class="ai-launcher-label">Ask AI Consultant</span>
+  </a>
 
   <footer>
     <div class="container">
